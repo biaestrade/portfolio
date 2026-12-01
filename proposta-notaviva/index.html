@@ -301,21 +301,6 @@ footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 </head>
 <body>
 
-<!-- Código de acesso -->
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
-  <div class="gate-card">
-    <div class="gate-ring"><div><div class="mark big bf" style="width:88px;height:88px;font-size:36px;border-radius:24px">BF<i>.</i></div></div></div>
-    <span class="label acc">Proposta exclusiva</span>
-    <h1 id="gate-title">Centro Comunitário da Vila Monumento<em>.</em></h1>
-    <p class="lede" style="font-size:16px">Digite o código de acesso que você recebeu.</p>
-    <form class="gate-form" id="gate-form" autocomplete="off">
-      <input id="gate-input" type="text" inputmode="text" aria-label="Código de acesso" placeholder="Código" autocapitalize="characters" spellcheck="false">
-      <button class="btn btn-ink" type="submit">Entrar</button>
-    </form>
-    <p class="gate-err" id="gate-err" role="alert"></p>
-  </div>
-</div>
-
 <header class="top" id="top">
   <div class="wrap top-in">
     <a class="brand" href="#inicio"><span class="mark bf">BF<i>.</i></span><span class="names">Beatriz Estradé <i>|</i> Fernando Mouta</span></a>
@@ -634,27 +619,7 @@ footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 
 <script>
 (function(){
-  var CODE = "CCVM2026";
-  var KEY = "ccvm-proposta-ok";
-  var gate = document.getElementById("gate");
-  var form = document.getElementById("gate-form");
-  var input = document.getElementById("gate-input");
-  var err = document.getElementById("gate-err");
-  function unlock(){ gate.classList.add("hide"); document.body.style.overflow=""; startReveal(); }
-  var ok = false;
-  try { ok = sessionStorage.getItem(KEY) === "1"; } catch(e) {}
-  if (ok) { gate.classList.add("hide"); } else { document.body.style.overflow="hidden"; setTimeout(function(){ input.focus(); }, 200); }
-  form.addEventListener("submit", function(e){
-    e.preventDefault();
-    if (input.value.trim().toUpperCase().replace(/\s+/g,"") === CODE) {
-      try { sessionStorage.setItem(KEY,"1"); } catch(e) {}
-      err.textContent = ""; unlock();
-    } else {
-      err.textContent = "Código incorreto. Confira a mensagem que você recebeu.";
-      form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
-    }
-  });
-
+  var ok = true;
   var top = document.getElementById("top"), bar = document.getElementById("progress");
   var navLinks = [].slice.call(document.querySelectorAll("nav.links a"));
   function onScroll(){
