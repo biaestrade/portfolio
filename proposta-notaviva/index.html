@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="color-scheme" content="light">
+<title>Proposta Nota Viva · CCVM · Beatriz Estradé</title>
+<meta name="description" content="Proposta de captação de recursos da Nota Viva para o Centro Comunitário da Vila Monumento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Instrument+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F5F2ED; --surface:#FFFFFF; --ink:#16182E; --muted:#5E6278; --line:#E2DACD;
+  --rule:#DC9A7D; --accent:#C2410C; --accent-soft:#FCE8DA; --wa:#1FAF5A; --ink-soft:#C9CBD8;
+  --display:"Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --sans:"Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+  --wrap:1120px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.55;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+@media (max-width:640px){.wrap{padding:0 16px}}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label.acc{color:var(--accent)}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.02;letter-spacing:-.03em}
+h2{font-size:clamp(32px,5vw,52px);margin-top:10px}
+h3{font-size:clamp(20px,2.4vw,24px);letter-spacing:-.02em;line-height:1.15}
+em{font-style:normal;color:var(--accent)}
+.lede{font-size:clamp(17px,2vw,19px);color:var(--muted);max-width:640px}
+section.block{padding:96px 0}
+@media (max-width:640px){section.block{padding:64px 0}}
+.head{margin-bottom:40px}
+.head .lede{margin-top:16px}
+
+/* logo */
+.mark{width:40px;height:40px;border-radius:11px;background:var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;color:#fff;font-size:20px;letter-spacing:-.02em;flex:none}
+.mark i{font-style:normal;color:var(--accent)}
+.mark.big{width:132px;height:132px;border-radius:34px;font-size:66px}
+
+/* buttons & chips */
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s, box-shadow .2s, background .2s, color .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 6px 18px -6px rgba(31,175,90,.55)}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-ghost{border:1.5px solid var(--ink);color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--bg)}
+.chip{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 16px;font-size:15px;font-weight:500}
+.chip.soft{background:var(--accent-soft);border-color:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.wa-ico{width:18px;height:18px;flex:none}
+
+/* gate */
+#gate{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px 16px;transition:opacity .5s, visibility .5s}
+#gate.hide{opacity:0;visibility:hidden}
+.gate-card{width:100%;max-width:420px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+.gate-ring{width:184px;height:184px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+.gate-ring>div{width:160px;height:160px;border-radius:50%;background:var(--surface);border:5px solid var(--rule);display:grid;place-items:center}
+.gate-card h1{font-size:34px;margin-top:6px}
+.gate-form{display:flex;gap:8px;width:100%;margin-top:6px}
+.gate-form input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:14px 20px;font:inherit;font-size:16px;text-transform:uppercase;letter-spacing:.06em;outline:none;transition:border-color .2s, box-shadow .2s}
+.gate-form input:focus{border-color:var(--ink);box-shadow:0 0 0 3px var(--accent-soft)}
+.gate-err{color:var(--accent);font-size:14px;min-height:20px}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+
+/* header */
+header.top{position:sticky;top:0;z-index:20;background:rgba(245,242,237,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.top.scrolled{border-bottom-color:var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.brand i{font-style:normal;color:var(--accent)}
+nav.links{display:flex;gap:4px}
+nav.links a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:999px;transition:background .2s,color .2s}
+nav.links a:hover,nav.links a.on{background:var(--surface);color:var(--ink)}
+.top .btn{padding:10px 18px;font-size:14px}
+@media (max-width:900px){nav.links{display:none}}
+@media (max-width:420px){.top .btn span{display:none}.top .btn{padding:10px}}
+.progress{position:absolute;left:0;bottom:-1px;height:2px;background:var(--accent);width:0}
+
+/* hero */
+.hero{padding:72px 0 96px}
+.hero-grid{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,8vw,92px);line-height:.94;letter-spacing:-.04em;margin:18px 0 22px}
+.hero .chips{margin-top:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.ring{position:relative;width:340px;height:340px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center}
+.ring>.in{width:296px;height:296px;border-radius:50%;background:var(--surface);border:6px solid var(--rule);display:grid;place-items:center}
+.ring .orbit{position:absolute;inset:-14px;border-radius:50%;border:1px dashed var(--rule);opacity:.5;animation:spin 40s linear infinite}
+.ring .dot{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--accent)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.ring{width:220px;height:220px;justify-self:start;order:-1}.ring>.in{width:190px;height:190px}.mark.big{width:88px;height:88px;font-size:44px;border-radius:24px}}
+
+/* cards */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g5{grid-template-columns:repeat(5,1fr)}
+@media (max-width:900px){.g3,.g5{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.g2,.g3,.g5{grid-template-columns:1fr}}
+
+/* dark band */
+.dark{background:var(--ink);color:var(--bg)}
+.dark .label{color:var(--rule)}
+.dark .lede{color:var(--ink-soft)}
+.dark em{color:var(--rule)}
+.orange{background:var(--accent);color:#fff}
+.orange em{color:var(--ink)}
+
+/* accordion */
+.acc-list{border-top:1px solid var(--line)}
+.acc-item{border-bottom:1px solid var(--line)}
+.acc-btn{width:100%;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:22px 4px;text-align:left}
+.acc-btn .n{font-family:var(--mono);font-size:13px;color:var(--accent)}
+.acc-btn .h3{display:block;font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.15;font-size:clamp(20px,3vw,28px)}
+.acc-btn .sum{color:var(--muted);font-size:16px;margin-top:2px;display:block;font-family:var(--sans)}
+.plus{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:transform .3s, background .3s, color .3s, border-color .3s;flex:none}
+.acc-item.open .plus{transform:rotate(45deg);background:var(--accent);border-color:var(--accent);color:#fff}
+.acc-btn:hover .plus{border-color:var(--ink)}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+.acc-item.open .acc-panel{grid-template-rows:1fr}
+.acc-panel>div{overflow:hidden}
+.acc-panel ul{padding:0 4px 24px 56px;display:grid;gap:8px;list-style:none}
+.acc-panel li{position:relative;padding-left:20px}
+.acc-panel li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+@media (max-width:640px){.acc-panel ul{padding-left:4px}.acc-btn{gap:14px}}
+
+/* parceiros */
+.plist{display:grid;margin-top:4px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.prow:first-child{border-top:0}
+.prow b{display:block;font-weight:700}
+.prow>div span{display:block;color:var(--muted);font-size:14px}
+.ig{text-align:right;text-decoration:none;font-size:13px;color:var(--muted);transition:color .2s}
+.ig span{display:block;font-family:var(--mono);font-size:12px;color:var(--accent)}
+.ig b{font-family:var(--display);font-size:20px;color:var(--ink);letter-spacing:-.02em;margin-right:4px}
+a.ig:hover b{color:var(--accent)}
+.ig.none{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+@media (max-width:520px){.prow{grid-template-columns:1fr;gap:4px}.ig{text-align:left}.ig span{display:inline;margin-right:8px}.ig b{font-size:15px;font-family:var(--sans)}.ig.none br{display:none}}
+
+/* frentes do Mat */
+.fr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.fr{background:#1F2240;border:1px solid #2D3050;border-radius:16px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;transition:transform .25s, border-color .25s, background .25s}
+.fr:hover{transform:translateY(-4px);border-color:var(--rule);background:#242849}
+.fr .n{font-family:var(--mono);font-size:12px;color:var(--rule)}
+.fr .h3{font-family:var(--display);font-weight:800;font-size:21px;letter-spacing:-.02em;line-height:1.1}
+.fr p{color:var(--ink-soft);font-size:15px;line-height:1.45}
+.fr ul{list-style:none;display:grid;gap:6px;margin-top:4px;padding-top:12px;border-top:1px solid #2D3050}
+.fr li{position:relative;padding-left:14px;font-size:14px;line-height:1.4}
+.fr li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--rule)}
+@media (max-width:1000px){.fr-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:700px){.fr-grid{grid-template-columns:repeat(2,1fr)}.fr:last-child{grid-column:1/-1}}
+@media (max-width:380px){.fr-grid{grid-template-columns:1fr}}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);transition:background .2s,color .2s,border-color .2s}
+.tab:hover{border-color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dark .tab{background:transparent;border-color:#3A3D5C;color:var(--ink-soft)}
+.dark .tab[aria-selected="true"]{background:var(--bg);color:var(--ink);border-color:var(--bg)}
+.panel[hidden]{display:none}
+.panel{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}}
+
+/* stats */
+.stat .num{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,56px);line-height:1;letter-spacing:-.03em;margin:14px 0 8px}
+.stat p{color:var(--muted);font-size:15px}
+.stat{transition:transform .25s, box-shadow .25s}
+.stat:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px rgba(22,24,46,.35)}
+
+/* bars */
+.bars{display:grid;gap:14px}
+.bar-row{display:grid;grid-template-columns:200px 1fr 90px;gap:16px;align-items:center}
+.bar-row .nm{font-weight:500}
+.bar-row .nm small{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.track{height:14px;background:var(--bg);border-radius:999px;overflow:hidden}
+.fill{height:100%;width:0;border-radius:999px;background:var(--line);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.bar-row.me .fill{background:var(--accent)}
+.bar-row.me .nm{color:var(--accent);font-weight:700}
+.bar-row .v{font-family:var(--mono);font-size:14px;text-align:right}
+@media (max-width:640px){.bar-row{grid-template-columns:1fr 70px}.bar-row .track{grid-column:1/-1;grid-row:2}}
+
+table.simple{width:100%;border-collapse:collapse;font-size:16px}
+table.simple th{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;font-weight:400;padding:0 0 10px}
+table.simple td{padding:14px 0;border-top:1px solid var(--line);vertical-align:top}
+table.simple td:last-child,table.simple th:last-child{text-align:right}
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;padding:4px 10px;border-radius:999px;background:var(--accent-soft)}
+.tag.ok{background:#E3F4EA}
+
+/* swot */
+.swot li{list-style:none;padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+.swot li:first-child{border-top:0}
+.swot li b{color:var(--accent);font-family:var(--mono);font-size:13px;padding-top:3px}
+.dark-card{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dark-card li{border-color:#2D3050}
+.dark-card li b{color:var(--rule)}
+
+/* journey */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.step{text-align:left;padding:18px 16px;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:background .2s,color .2s,transform .2s}
+.step:hover{transform:translateY(-2px)}
+.step .label{display:block;margin-bottom:6px}
+.step b{font-family:var(--display);font-size:20px;letter-spacing:-.02em}
+.step[aria-selected="true"]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.step[aria-selected="true"] .label{color:#fff}
+.step-detail{margin-top:12px}
+@media (max-width:800px){.steps{grid-template-columns:repeat(2,1fr)}.steps .step:last-child{grid-column:1/-1}}
+
+/* big % */
+.pct{font-family:var(--display);font-weight:800;font-size:clamp(56px,8vw,88px);line-height:1;letter-spacing:-.04em;color:var(--accent);margin:14px 0 10px}
+.ads-band{margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.ads-band .pct{color:var(--bg);margin:0;font-size:clamp(44px,6vw,64px);white-space:nowrap}
+@media (max-width:640px){.ads-band{grid-template-columns:1fr;gap:10px}}
+
+/* check list */
+.check{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%}
+.check .box{width:28px;height:28px;border-radius:8px;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.check .box svg{opacity:0;transform:scale(.4);transition:all .25s}
+.check.done .box{background:var(--accent);border-color:var(--accent)}
+.check.done .box svg{opacity:1;transform:none}
+.check:hover .box{border-color:var(--ink)}
+.done-count{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:16px}
+
+/* pricing */
+.switch{display:inline-flex;padding:4px;border-radius:999px;background:var(--surface);border:1px solid var(--line);margin-bottom:24px}
+.switch button{padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;transition:background .25s,color .25s}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.price{font-family:var(--display);font-weight:800;font-size:clamp(40px,5vw,52px);letter-spacing:-.03em;color:var(--accent);line-height:1;margin:18px 0 6px}
+.price small{font-family:var(--sans);font-size:16px;color:var(--muted);font-weight:500;letter-spacing:0}
+.timeline{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:12px}
+.tl{border-radius:14px;padding:18px;background:var(--surface);border:1px solid var(--line)}
+.tl .v{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em;margin-top:6px;transition:color .3s}
+.tl.hl{background:var(--accent-soft);border-color:transparent}
+@media (max-width:640px){.timeline{grid-template-columns:1fr}}
+.cond{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.cond div{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px;font-size:15px}
+.cond .label{color:var(--rule);display:block;margin-bottom:6px}
+@media (max-width:640px){.cond{grid-template-columns:1fr}}
+ul.clean{list-style:none;display:grid;gap:10px}
+ul.clean li{padding-left:22px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.opt{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:var(--accent-soft);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px}
+
+/* footer */
+footer{padding:48px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease, transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}.rv.d4{transition-delay:.32s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:760px){.split{grid-template-columns:1fr}}
+
+/* nota viva */
+.mark.bf{font-size:16px;letter-spacing:-.04em}
+.mark.big.bf{font-size:52px}
+.brand small{font-family:var(--sans);font-weight:500;color:var(--muted);font-size:14px;letter-spacing:0}
+@media (max-width:640px){.brand .names{display:none}}
+.zero{font-family:var(--display);font-weight:800;font-size:clamp(96px,14vw,160px);line-height:.9;color:var(--accent);letter-spacing:-.05em}
+.ccvm-grid{display:grid;grid-template-columns:320px 1fr;gap:12px;align-items:stretch}
+@media (max-width:860px){.ccvm-grid{grid-template-columns:1fr}}
+.pill-tag{display:inline-block;justify-self:start;width:max-content;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.pill-tag.qr{background:#EEF0F7;color:var(--ink)}
+.rows .prow b{font-weight:600}
+.lines-list{border-top:1px solid #2D3050}
+.lines-list .ln{display:grid;grid-template-columns:300px 1fr;gap:24px;padding:20px 0;border-bottom:1px solid #2D3050;align-items:center}
+.lines-list .ln b{font-family:var(--display);font-size:22px;letter-spacing:-.02em}
+.lines-list .ln span{color:var(--ink-soft)}
+@media (max-width:700px){.lines-list .ln{grid-template-columns:1fr;gap:6px}}
+.mock{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#EFE7DB}
+.mock img{width:100%;height:auto}
+.poster{border-radius:18px;overflow:hidden;border:1px solid var(--line);max-width:420px;justify-self:end}
+@media (max-width:760px){.poster{justify-self:start}}
+.splitbar{display:grid;grid-template-columns:4fr 6fr;gap:6px;margin-top:18px}
+.splitbar div{border-radius:14px;padding:18px 0;text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(28px,4vw,40px);color:#fff}
+.splitbar .a{background:var(--accent)} .splitbar .b{background:var(--ink)}
+.splitlab{display:grid;grid-template-columns:4fr 6fr;gap:6px;margin-top:8px;text-align:center}
+.cond4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.cond4 div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;font-size:15px}
+.cond4 div.hl{background:var(--accent);border-color:var(--accent);color:#fff}
+.cond4 b{display:block;font-family:var(--display);font-size:20px;letter-spacing:-.02em;margin-bottom:6px}
+@media (max-width:900px){.cond4{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.cond4{grid-template-columns:1fr}}
+.two-1{grid-template-columns:1.4fr 1fr}.fr-grid.three,#steps{grid-template-columns:repeat(3,1fr)}
+@media (max-width:760px){.two-1,.fr-grid.three{grid-template-columns:1fr}#steps{grid-template-columns:1fr}}
+.feature{background:var(--accent);border-color:var(--accent);color:#fff}
+.feature .label{color:#FFE3D2}
+</style>
+</head>
+<body>
+
+<!-- Código de acesso -->
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <div class="gate-card">
+    <div class="gate-ring"><div><div class="mark big bf" style="width:88px;height:88px;font-size:36px;border-radius:24px">BF<i>.</i></div></div></div>
+    <span class="label acc">Proposta exclusiva</span>
+    <h1 id="gate-title">Centro Comunitário da Vila Monumento<em>.</em></h1>
+    <p class="lede" style="font-size:16px">Digite o código de acesso que você recebeu.</p>
+    <form class="gate-form" id="gate-form" autocomplete="off">
+      <input id="gate-input" type="text" inputmode="text" aria-label="Código de acesso" placeholder="Código" autocapitalize="characters" spellcheck="false">
+      <button class="btn btn-ink" type="submit">Entrar</button>
+    </form>
+    <p class="gate-err" id="gate-err" role="alert"></p>
+  </div>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#inicio"><span class="mark bf">BF<i>.</i></span><span class="names">Beatriz Estradé <i>|</i> Fernando Mouta</span></a>
+    <nav class="links" aria-label="Seções">
+      <a href="#diagnostico">Diagnóstico</a>
+      <a href="#proposta">Proposta</a>
+      <a href="#comunicacao">Comunicação</a>
+      <a href="#metas">Metas</a>
+      <a href="#condicoes">Condições</a>
+    </nav>
+    <a class="btn btn-wa" href="https://wa.me/5511981614521?text=Ol%C3%A1%2C%20Bia!%20Vi%20a%20proposta%20da%20Nota%20Viva." target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Falar com a gente</span></a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="label rv">Proposta de captação de recursos · Nota Viva · Centro Comunitário da Vila Monumento</span>
+      <h1 class="rv d1">A Vila cuida da <em>Vila</em>.</h1>
+      <p class="lede rv d2">Uma campanha da Nota Fiscal Paulista que transforma as compras do dia a dia no bairro em recursos para a creche do CCVM.</p>
+      <div class="chips rv d3">
+        <span class="chip">Doação automática</span><span class="chip">Urnas no comércio</span><span class="chip">Parcerias</span><span class="chip soft">Recursos para a creche</span>
+      </div>
+      <div class="hero-cta rv d4">
+        <a class="btn btn-ink" href="#quem">Ver a proposta ↓</a>
+        <a class="btn btn-ghost" href="#condicoes">Ir para as condições</a>
+      </div>
+    </div>
+    <div class="ring rv d2" aria-hidden="true"><div class="orbit"><span class="dot"></span></div><div class="in"><div class="mark big bf">BF<i>.</i></div></div></div>
+  </div>
+</section>
+
+<!-- QUEM SOMOS -->
+<section class="block dark" id="quem">
+  <div class="wrap">
+    <div class="head">
+      <span class="label rv">Quem somos</span>
+      <h2 class="rv d1">Quem vai <em>conduzir</em></h2>
+    </div>
+    <div class="grid g2">
+      <div class="card rv" style="background:#1F2240;border-color:#2D3050;color:var(--bg)">
+        <span class="label">Comunicação e marca</span>
+        <h3 style="margin-top:12px;font-size:30px">Beatriz Estradé<em>.</em></h3>
+        <p style="color:var(--ink-soft);margin-top:10px">Diretora de marketing terceirizada. Cuida da identidade visual, das redes sociais e dos materiais da campanha.</p>
+        <div class="stat" style="border-top:2px solid var(--rule);margin-top:22px;padding-top:6px"><div class="num" data-count="18" style="color:var(--bg)">0</div><p style="color:var(--ink-soft)">anos de carreira em marketing</p></div>
+      </div>
+      <div class="card rv d1" style="background:#1F2240;border-color:#2D3050;color:var(--bg)">
+        <span class="label">[Papel na Nota Viva]</span>
+        <h3 style="margin-top:12px;font-size:30px">Fernando Mouta</h3>
+        <p style="color:var(--ink-soft);margin-top:10px">[Experiência e responsabilidades na campanha]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO: CCVM -->
+<section class="block" id="diagnostico">
+  <div class="wrap">
+    <div class="head">
+      <span class="label acc rv">Onde estamos · o CCVM hoje</span>
+      <h2 class="rv d1">Um ponto de partida <em>a favor</em></h2>
+    </div>
+    <div class="ccvm-grid">
+      <div class="card rv">
+        <div class="zero">0</div>
+        <p style="font-weight:700;margin-top:10px">créditos da Nota Fiscal Paulista hoje</p>
+        <p class="note">O CCVM ainda não participa do programa. Tudo o que a campanha trouxer é recurso novo para a instituição.</p>
+      </div>
+      <div class="grid g2">
+        <div class="card rv d1"><h3>Creche tradicional</h3><p class="note">Presença antiga na Vila Monumento, conhecida pelas famílias do bairro.</p></div>
+        <div class="card rv d2"><h3>Cursos gratuitos</h3><p class="note">Oficinas e cursos para jovens e adultos.</p></div>
+        <div class="card rv d1"><h3>Bazar e campanhas</h3><p class="note">Bazar de roupas e arrecadação de alimentos com parceiros.</p></div>
+        <div class="card rv d2"><h3>Festas do bairro</h3><p class="note">Aniversário da Vila Monumento, com voluntários, moradores e colégios.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIAGNÓSTICO: BAIRRO -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="label acc rv">Onde estamos · o bairro</span>
+      <h2 class="rv d1">A Vila <em>Monumento</em></h2>
+      <p class="lede rv d2">Bairro pequeno e tradicional do Ipiranga, ao lado do Parque da Independência, onde as famílias conhecem os vizinhos e os donos dos comércios.</p>
+    </div>
+    <div class="grid g3">
+      <div class="card stat rv"><span class="label">Moradores</span><div class="num" data-count="116" data-suffix=" mil">0</div><p>no distrito do Ipiranga</p></div>
+      <div class="card stat rv d1"><span class="label">Domicílios</span><div class="num" data-count="53.8" data-dec="1" data-suffix=" mil">0</div><p>no mesmo distrito</p></div>
+      <div class="card stat rv d2"><span class="label">A meta</span><div class="num" style="color:var(--accent)" data-count="0.26" data-dec="2" data-suffix="%">0</div><p>é o que as 140 doações automáticas representam desses domicílios</p></div>
+    </div>
+    <div class="chips rv" style="margin-top:20px"><span class="chip">Muitos moradores de longa data</span><span class="chip">Colégios Notre Dame e São Mauro</span><span class="chip">Comércio na Gaspar Fernandes</span><span class="chip">Comércio na Ouvidor Portugal</span></div>
+    <p class="note">Fonte: IBGE, Censo 2022. O Censo não separa a Vila Monumento; os números são do distrito do Ipiranga.</p>
+  </div>
+</section>
+
+<!-- PÚBLICOS -->
+<section class="block dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="label rv">Onde estamos · públicos</span>
+      <h2 class="rv d1">Quem a campanha precisa <em>alcançar</em></h2>
+    </div>
+    <div class="lines-list rv">
+      <div class="ln"><b>Moradores antigos e idosos</b><span>Confiam no CCVM, mas podem precisar de ajuda presencial para ativar a doação automática no celular.</span></div>
+      <div class="ln"><b>Famílias dos dois colégios</b><span>Chegam pela escola, com recado na agenda, eventos e grupos de pais.</span></div>
+      <div class="ln"><b>Comerciantes</b><span>Recebem a urna e o selo de loja parceira.</span></div>
+      <div class="ln"><b>Zeladores e síndicos</b><span>A indicação deles pesa no prédio. A campanha chega pelos cartazes de portaria e elevador.</span></div>
+      <div class="ln"><b>Empresas do entorno</b><span>Campanha interna com os funcionários.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- URNAS -->
+<section class="block">
+  <div class="wrap">
+    <div class="head">
+      <span class="label acc rv">Onde estamos · comércio</span>
+      <h2 class="rv d1">Onde colocar as <em>urnas</em></h2>
+    </div>
+    <div class="card rv">
+      <span class="label">Comércios do bairro · escolha um polo</span>
+      <div class="tabs" role="tablist" style="margin-top:14px" data-tabs="polo">
+        <button class="tab" role="tab" aria-selected="true" data-t="1">Rua Gaspar Fernandes</button>
+        <button class="tab" role="tab" aria-selected="false" data-t="2">Região da Ouvidor Portugal</button>
+      </div>
+      <div data-panels="polo">
+        <div class="panel" data-p="1"><div class="plist rows" data-list="1"></div></div>
+        <div class="panel" data-p="2" hidden><div class="plist rows" data-list="2"></div></div>
+      </div>
+      <p class="note"><b>Começar pelos independentes:</b> o dono decide na hora e as compras pequenas geram muitas notas. Também no bairro: Lexor Bittar, loja de materiais de construção. Serviços não geram crédito na Nota Fiscal Paulista: ali, o cartaz convida para a doação automática.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROPOSTA -->
+<section class="block orange" id="proposta">
+  <div class="wrap">
+    <span class="label rv" style="color:#fff">O que propomos</span>
+    <h2 class="rv d1" style="font-size:clamp(36px,6vw,68px);max-width:960px">Uma campanha ligada à <em>Vila Monumento</em>.</h2>
+    <p class="lede rv d2" style="color:#fff;margin-top:18px;max-width:760px">A Nota Viva planeja, executa e divulga a participação do CCVM na Nota Fiscal Paulista: uma campanha do bairro que transforma as compras do dia a dia em recursos para a creche.</p>
+    <div class="grid g3 rv d3" style="margin-top:32px">
+      <div class="card" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff"><h3>Simples</h3><p style="margin-top:6px">Uma ação de cada vez, com QR code.</p></div>
+      <div class="card" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff"><h3>Recorrente</h3><p style="margin-top:6px">Doação que se repete todo mês.</p></div>
+      <div class="card" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff"><h3>Do bairro</h3><p style="margin-top:6px">Vizinhos, creche e comércio local.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPANHA -->
+<section class="block">
+  <div class="wrap split" style="align-items:center;gap:48px">
+    <div>
+      <span class="label acc rv">O que propomos · a campanha</span>
+      <h2 class="rv d1">A Vila cuida da <em>Vila</em></h2>
+      <p class="lede rv d2" style="margin-top:16px">Uma campanha com cara de bairro: fala de vizinhos, da creche e do comércio local, e não de imposto.</p>
+      <ul class="clean rv d3" style="margin-top:24px">
+        <li><b>Uma identidade só:</b> urnas, cartazes, posts e site com as mesmas cores e linguagem.</li>
+        <li><b>A creche na frente:</b> o CCVM é o protagonista; a Nota Viva aparece como quem organiza.</li>
+        <li><b>Um passo por vez:</b> toda peça mostra uma ação simples e traz um QR code.</li>
+      </ul>
+    </div>
+    <figure class="rv d2" style="display:grid;gap:10px;justify-items:end">
+      <div class="poster"><img src="img/cartaz.jpg" alt="Cartaz da campanha A Vila cuida da Vila, com ilustração do casario da Vila Monumento" loading="lazy"></div>
+      <figcaption class="note" style="margin:0;max-width:420px">Peça de referência: será refeita na comunicação visual aprovada.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- COMUNICAÇÃO VISUAL -->
+<section class="block" id="comunicacao" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="label acc rv">Comunicação visual · Beatriz Estradé</span>
+      <h2 class="rv d1">Tudo com a mesma <em>cara</em></h2>
+      <p class="lede rv d2">Marca, site, redes sociais, brindes e urna, criados juntos. Toque em cada peça.</p>
+    </div>
+    <div class="tabs rv" role="tablist" data-tabs="cv">
+      <button class="tab" role="tab" aria-selected="true" data-t="m">Logo repaginado</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="s">Site</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="r">Redes sociais</button>
+      <button class="tab" role="tab" aria-selected="false" data-t="b">Brindes e urna</button>
+    </div>
+    <div data-panels="cv" class="rv">
+      <div class="panel" data-p="m"><div class="mock"><img src="img/marca.jpg" alt="As quatro sugestões de logo da Nota Viva, cada uma em versão positiva e negativa"></div>
+        <div class="chips" style="margin-top:14px"><span class="chip soft">A folha no lugar do pingo do “i”</span><span class="chip">Versões horizontal e vertical</span><span class="chip">Positivo e negativo</span><span class="chip">Paleta e tipografia definidas</span></div></div>
+      <div class="panel" data-p="s" hidden><div class="mock"><img src="img/site.jpg" alt="Simulação do site da campanha no notebook e no celular" loading="lazy"></div>
+        <div class="chips" style="margin-top:14px"><span class="chip soft">Passo a passo da doação automática</span><span class="chip">Onde estão as urnas</span><span class="chip">A creche e os parceiros</span><span class="chip">QR code em todas as peças</span></div></div>
+      <div class="panel" data-p="r" hidden><div class="mock"><img src="img/redes.jpg" alt="Simulação de três posts no feed do Instagram e um story da campanha" loading="lazy"></div>
+        <div class="chips" style="margin-top:14px"><span class="chip soft">1 post ou carrossel por semana</span><span class="chip">Adaptação para stories</span><span class="chip">Divulgação dos parceiros</span></div></div>
+      <div class="panel" data-p="b" hidden><div class="mock"><img src="img/brindes.jpg" alt="Simulação de ímã, ecobag, urna para o balcão, adesivo de loja parceira e cartão com QR" loading="lazy"></div>
+        <div class="chips" style="margin-top:14px"><span class="chip soft">Orçamento e criação: da cotação à arte</span><span class="chip">Itens escolhidos com o CCVM</span><span class="chip">Custo dos brindes por conta da Nota Viva</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FRENTES + PARCERIAS -->
+<section class="block dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="label rv">O que propomos · como funciona</span>
+      <h2 class="rv d1">Duas frentes, <em>três parcerias</em></h2>
+    </div>
+    <div class="grid two-1">
+      <div class="card feature rv"><span class="label">Principal</span><h3 style="margin-top:10px;font-size:30px">Doação automática</h3><p style="margin-top:8px">O morador escolhe a creche uma vez no sistema da Nota Fiscal Paulista, e os créditos das compras com CPF vão para o CCVM todo mês.</p></div>
+      <div class="card rv d1" style="background:#1F2240;border-color:#2D3050;color:var(--bg)"><span class="label">Complemento</span><h3 style="margin-top:10px;font-size:26px">Cupons sem CPF</h3><p style="margin-top:8px;color:var(--ink-soft)">O cliente deixa a nota sem CPF na urna dos comércios parceiros. Lançamento até o dia 20 do mês seguinte.</p></div>
+    </div>
+    <div class="fr-grid three rv" style="margin-top:12px">
+      <div class="fr"><span class="n">01</span><span class="h3">Comércios</span><p>Urna ou cartaz com QR e selo de loja parceira.</p></div>
+      <div class="fr"><span class="n">02</span><span class="h3">Empresas</span><p>4 visitas por mês e campanha interna com os funcionários.</p></div>
+      <div class="fr"><span class="n">03</span><span class="h3">Eventos</span><p>Festas do bairro, ajuda presencial e brindes da Nota Viva.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- METAS -->
+<section class="block" id="metas">
+  <div class="wrap">
+    <div class="head">
+      <span class="label acc rv">O que propomos · metas</span>
+      <h2 class="rv d1">Metas e como vamos <em>medir</em></h2>
+    </div>
+    <div class="grid g3">
+      <div class="card rv"><span class="label">Em 12 meses</span><div class="pct" data-count="140">0</div><p class="lede" style="font-size:16px">doações automáticas</p></div>
+      <div class="card rv d1"><span class="label">Por mês</span><div class="pct" style="color:var(--ink)" data-count="4">0</div><p class="lede" style="font-size:16px">visitas a empresas e instituições</p></div>
+      <div class="card rv d2"><span class="label">Mapeados</span><div class="pct" style="color:var(--ink)" data-count="9">0</div><p class="lede" style="font-size:16px">comércios para receber urna</p></div>
+    </div>
+    <div class="card rv" style="margin-top:12px">
+      <span class="label acc">Acompanhamento mensal com o CCVM</span>
+      <table class="simple" style="margin-top:14px">
+        <tr><td><b>Créditos recebidos</b></td><td>valor que entrou para o CCVM no sistema</td></tr>
+        <tr><td><b>Cupons lançados</b></td><td>notas recolhidas nas urnas, por comércio</td></tr>
+        <tr><td><b>Acessos pelo QR code</b></td><td>quem chegou ao passo a passo da doação</td></tr>
+        <tr><td><b>Parcerias</b></td><td>visitas feitas e parceiros novos no mês</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ETAPAS -->
+<section class="block" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="label acc rv">Como acontece</span>
+      <h2 class="rv d1">Implantação em <em>três etapas</em></h2>
+    </div>
+    <div class="rv">
+      <span class="label">Toque em cada etapa</span>
+      <div class="steps" role="tablist" style="margin-top:14px" id="steps"></div>
+      <div class="card step-detail" id="step-detail"></div>
+      <p class="note">Os prazos de cada etapa serão combinados com o CCVM.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONDIÇÕES -->
+<section class="block" id="condicoes" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <span class="label acc rv">Como acontece · condições</span>
+      <h2 class="rv d1">Repasse e <em>vigência</em></h2>
+    </div>
+    <div class="split">
+      <div class="card rv">
+        <span class="label">Para o CCVM</span>
+        <div class="price">Sem custo fixo</div>
+        <p style="color:var(--muted);font-size:15px">Operação, redes sociais, brindes e material gráfico e digital ficam por conta da Nota Viva.</p>
+      </div>
+      <div class="card rv d1">
+        <span class="label">Repasse vinculado ao resultado</span>
+        <div class="splitbar"><div class="a">40%</div><div class="b">60%</div></div>
+        <div class="splitlab"><span class="label acc">CCVM</span><span class="label">Nota Viva</span></div>
+        <p style="color:var(--muted);font-size:15px;margin-top:14px">A cada R$ 1.000 arrecadados, R$ 400 ficam com o CCVM e R$ 600 com a Nota Viva.</p>
+      </div>
+    </div>
+    <div class="cond4 rv">
+      <div><b>24 meses</b>Renovável por períodos de 12 meses.</div>
+      <div><b>Saída sem multa</b>Aviso prévio de 30 dias.</div>
+      <div><b>Repasse crescente</b>Chega a 50% para cada parte após 24 meses.</div>
+      <div class="hl"><b>Doadores ficam com o CCVM</b>Mesmo se a parceria terminar.</div>
+    </div>
+    <p class="note">Os créditos entram na conta do CCVM, e a Nota Viva recebe todo mês, com relatório e nota fiscal. Escopo, prazos, apuração e repasses serão detalhados no instrumento de parceria.</p>
+  </div>
+</section>
+
+<!-- PRÓXIMOS -->
+<section class="block dark">
+  <div class="wrap">
+    <div class="head">
+      <span class="label rv">Próximos passos</span>
+      <h2 class="rv d1">Como a gente <em>começa</em></h2>
+    </div>
+    <div class="grid g3">
+      <div class="rv" style="border-top:2px solid var(--rule);padding-top:18px"><div class="num" style="font-family:var(--display);font-weight:800;font-size:40px;color:var(--rule)">1</div><p style="margin-top:6px">O CCVM avalia a proposta e tira as dúvidas</p></div>
+      <div class="rv d1" style="border-top:2px solid var(--rule);padding-top:18px"><div class="num" style="font-family:var(--display);font-weight:800;font-size:40px;color:var(--rule)">2</div><p style="margin-top:6px">Reunião para combinar prazos e o instrumento de parceria</p></div>
+      <div class="rv d2" style="border-top:2px solid var(--rule);padding-top:18px"><div class="num" style="font-family:var(--display);font-weight:800;font-size:40px;color:var(--rule)">3</div><p style="margin-top:6px">Estruturação: diagnóstico e aprovação da campanha</p></div>
+    </div>
+    <div class="rv" style="margin-top:48px;display:flex;flex-wrap:wrap;gap:12px;align-items:center">
+      <a class="btn btn-wa" href="https://wa.me/5511981614521?text=Ol%C3%A1%2C%20Bia!%20Vi%20a%20proposta%20da%20Nota%20Viva%20e%20quero%20conversar." target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg><span>Quero conversar · (11) 98161-4521</span></a>
+      <a class="btn" style="border:1.5px solid var(--bg);color:var(--bg)" href="mailto:beatrizestrade.be@gmail.com?subject=Proposta%20Nota%20Viva">beatrizestrade.be@gmail.com</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="https://beatrizestrade.com.br" style="font-size:17px"><span class="mark bf">BF<i>.</i></span><span class="names">Beatriz Estradé <i>|</i> Fernando Mouta</span></a>
+    <span>Proposta exclusiva para o Centro Comunitário da Vila Monumento · dezembro de 2026</span>
+    <p style="flex-basis:100%;font-size:13px">Todas as artes visuais apresentadas são simuladas, para melhor visualização do cliente. Dados do bairro: IBGE, Censo 2022, e levantamento na internet, a conferir no bairro.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var CODE = "CCVM2026";
+  var KEY = "ccvm-proposta-ok";
+  var gate = document.getElementById("gate");
+  var form = document.getElementById("gate-form");
+  var input = document.getElementById("gate-input");
+  var err = document.getElementById("gate-err");
+  function unlock(){ gate.classList.add("hide"); document.body.style.overflow=""; startReveal(); }
+  var ok = false;
+  try { ok = sessionStorage.getItem(KEY) === "1"; } catch(e) {}
+  if (ok) { gate.classList.add("hide"); } else { document.body.style.overflow="hidden"; setTimeout(function(){ input.focus(); }, 200); }
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    if (input.value.trim().toUpperCase().replace(/\s+/g,"") === CODE) {
+      try { sessionStorage.setItem(KEY,"1"); } catch(e) {}
+      err.textContent = ""; unlock();
+    } else {
+      err.textContent = "Código incorreto. Confira a mensagem que você recebeu.";
+      form.classList.remove("shake"); void form.offsetWidth; form.classList.add("shake");
+    }
+  });
+
+  var top = document.getElementById("top"), bar = document.getElementById("progress");
+  var navLinks = [].slice.call(document.querySelectorAll("nav.links a"));
+  function onScroll(){
+    var h = document.documentElement;
+    top.classList.toggle("scrolled", h.scrollTop > 10);
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    bar.style.width = (p*100) + "%";
+    var cur = "";
+    navLinks.forEach(function(a){ var s = document.querySelector(a.getAttribute("href")); if (s && s.getBoundingClientRect().top < 140) cur = a.getAttribute("href"); });
+    navLinks.forEach(function(a){ a.classList.toggle("on", a.getAttribute("href") === cur); });
+  }
+  window.addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fmt(n, dec){ return n.toLocaleString("pt-BR",{minimumFractionDigits:dec,maximumFractionDigits:dec}); }
+  function countUp(el){
+    if (el.dataset.done) return; el.dataset.done = "1";
+    var to = parseFloat(el.dataset.count), dec = parseInt(el.dataset.dec||"0",10);
+    var pre = el.dataset.prefix||"", suf = el.dataset.suffix||"";
+    if (reduce || to === 0) { el.textContent = pre + fmt(to,dec) + suf; return; }
+    var t0 = null, dur = 1400;
+    function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur); var e=1-Math.pow(1-k,3); el.textContent = pre + fmt(to*e,dec) + suf; if(k<1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  var started = false;
+  function startReveal(){
+    if (started) return; started = true;
+    var els = [].slice.call(document.querySelectorAll(".rv"));
+    if (!("IntersectionObserver" in window)) { els.forEach(function(e){ e.classList.add("in"); }); document.querySelectorAll("[data-count]").forEach(countUp); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        en.target.querySelectorAll("[data-count]").forEach(countUp);
+        if (en.target.matches("[data-count]")) countUp(en.target);
+        io.unobserve(en.target);
+      });
+    }, {threshold:.15, rootMargin:"0px 0px -40px 0px"});
+    els.forEach(function(e){ io.observe(e); });
+  }
+  if (ok) startReveal();
+
+  document.querySelectorAll("[data-tabs]").forEach(function(list){
+    var name = list.getAttribute("data-tabs");
+    var panels = document.querySelector('[data-panels="'+name+'"]');
+    var btns = [].slice.call(list.querySelectorAll(".tab"));
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        btns.forEach(function(x){ x.setAttribute("aria-selected", x===b ? "true":"false"); });
+        [].slice.call(panels.children).forEach(function(p){ p.hidden = p.getAttribute("data-p") !== b.getAttribute("data-t"); });
+      });
+    });
+  });
+
+  var polos = {
+    "1":[["Pão de Açúcar","urna"],["Droga Raia","urna"],["Hirota Food","urna"],["Lotérica Sorte de Ouro","qr"],["Animi Vet","qr"],["Attitude Fitness","qr"]],
+    "2":[["Padaria Poesia Monumento","urna"],["Panificadora Vila Monumento","urna"],["Pamaris Papelaria","urna"],["Doguinho Pet Shop","urna"],["Barbearia do Luiz","qr"],["Empório Hora Certa","urna"]]
+  };
+  Object.keys(polos).forEach(function(k){
+    var el = document.querySelector('[data-list="'+k+'"]'); if(!el) return;
+    el.innerHTML = polos[k].map(function(x){
+      var t = x[1]==="urna" ? '<span class="pill-tag">Urna</span>' : '<span class="pill-tag qr">Cartaz com QR</span>';
+      return '<div class="prow"><div><b>'+x[0]+'</b></div>'+t+'</div>';
+    }).join("");
+  });
+
+  var steps = [
+    ["Estruturação","Diagnóstico e preparação",["Diagnóstico conjunto com o CCVM","Reuniões periódicas","Calendário de eventos e ações","Adequação dos sistemas da Nota Fiscal Paulista","Aprovação da campanha e dos brindes"]],
+    ["Lançamento","A campanha vai para a rua",["Urnas nos comércios parceiros","Ações em empresas","Eventos do CCVM e de parceiros","Ações de impacto da Nota Viva"]],
+    ["Acompanhamento","Todo mês, com o CCVM",["Reuniões mensais de resultados","Demonstrativo dos créditos e dos repasses","Ajuste das estratégias"]]
+  ];
+  var sw = document.getElementById("steps"), sd = document.getElementById("step-detail");
+  sw.innerHTML = steps.map(function(s,i){ return '<button class="step" role="tab" aria-selected="'+(i===0)+'"><span class="label">0'+(i+1)+'</span><b>'+s[0]+'</b></button>'; }).join("");
+  function showStep(i){ sd.innerHTML = '<span class="label acc">Etapa '+(i+1)+' · '+steps[i][1]+'</span><ul class="clean" style="margin-top:14px">'+steps[i][2].map(function(x){return '<li>'+x+'</li>';}).join("")+'</ul>'; }
+  [].slice.call(sw.children).forEach(function(b,i){ b.addEventListener("click", function(){ [].slice.call(sw.children).forEach(function(x,j){ x.setAttribute("aria-selected", j===i); }); showStep(i); }); });
+  showStep(0);
+})();
+</script>
+</body>
+</html>
