@@ -238,6 +238,14 @@ section.hero{grid-template-columns:minmax(0,1fr) auto;align-items:center}
 #campanhas .case-video{margin-top:14px}
 #campanhas .case-video video{width:110px}
 #campanhas .case-gal .gal-media{margin-top:14px}
+#campanhas .gal-row{display:flex;gap:16px;align-items:flex-start;margin-top:14px}
+#campanhas .case-gal .gal-row .gal-media.case-video{margin-top:0;flex-direction:column;align-items:flex-start;gap:8px}
+#campanhas .gal-row .case-video.wide{flex:1 1 0;min-width:0}
+#campanhas .case-gal .gal-row .case-video.wide video{width:100%}
+#campanhas .gal-row .case-video:not(.wide){flex:0 0 130px}
+#campanhas .gal-row .case-video:not(.wide) video{width:130px}
+#campanhas .gal-row figcaption{font-size:13px}
+@media (max-width:520px){#campanhas .gal-row{flex-direction:column}#campanhas .gal-row .case-video:not(.wide){flex-basis:auto}}
 #campanhas .case-gal .case-reels{grid-template-columns:repeat(3,minmax(0,1fr))}
 #campanhas .case-gal .case-video.wide video{width:220px}
 #campanhas .case-video.wide{flex-direction:row;align-items:center}
@@ -797,9 +805,11 @@ footer .contact{margin-top:0}
         <div class="proj case-gal" data-title="Dra. Elizabeth Zamerul · Plano estratégico no YouTube">
           <div class="shots main"><button type="button" class="" aria-label="Ampliar imagem"><img src="img/eliz-video.jpg" alt="Thumbnail do vídeo-propaganda institucional da Dra. Elizabeth Zamerul, Expert em Dependência Emocional" loading="lazy" decoding="async"></button></div>
           <div class="thumbs" aria-label="Imagens do projeto"><button type="button" data-contain="0" aria-current="true" aria-label="Mostrar imagem 1"><img src="img/eliz-video.jpg" alt="Thumbnail do vídeo-propaganda institucional da Dra. Elizabeth Zamerul, Expert em Dependência Emocional" loading="lazy"></button><button type="button" data-contain="0" aria-current="false" aria-label="Mostrar imagem 2"><img src="img/eliz-thumb.jpg" alt="Proposta de padrão de thumbnail: foto da Dra. Elizabeth, cena de filme e título curto Narcisismo tem cura?" loading="lazy"></button><button type="button" data-contain="1" aria-current="false" aria-label="Mostrar imagem 3"><img src="img/eliz-header.jpg" alt="Proposta de novo header do canal: Vídeo novo toda quarta-feira" loading="lazy"></button></div>
+          <div class="gal-row">
         
           <figure class="gal-media case-video wide"><video controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture oncontextmenu="return false" src="files/eliz-propaganda.mp4" poster="img/eliz-propaganda-poster.jpg" controls muted playsinline preload="none" aria-label="Vídeo-propaganda institucional da Dra. Elizabeth Zamerul para anúncio no YouTube"></video><figcaption><b>Vídeo-propaganda institucional</b><span>Anúncio in-stream de 1 minuto com os áudios de WhatsApp na abertura, vídeos do canal ao fundo e chamada para se inscrever.</span></figcaption></figure>
           <figure class="gal-media case-video"><video controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture oncontextmenu="return false" src="files/eliz-blackfriday.mp4" poster="img/eliz-bf-poster.jpg" controls muted playsinline preload="none" aria-label="Vídeo de Black Friday da Dra. Elizabeth Zamerul para stories e reels"></video><figcaption><b>Black Friday · vídeo para stories e reels</b><span>Anúncio vertical de 15 segundos com chamada para cursos e livros.</span></figcaption></figure>
+          </div>
         </div>
       </div>
     </article>
